@@ -1,0 +1,17 @@
+{
+    "name": "@open-pioneer/ogc-api-client",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@open-pioneer/core": "catalog:"
+    },
+    "devDependencies": {
+        "@open-pioneer/test-utils": "catalog:",
+        "@types/node": "catalog:"
+    },
+    "scripts": {
+        "test": "vitest",
+        "build": "pioneer-build"
+    }
+}

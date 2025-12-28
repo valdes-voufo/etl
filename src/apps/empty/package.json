@@ -1,0 +1,8 @@
+{
+    "name": "empty",
+    "private": true,
+    "dependencies": {
+        "@chakra-ui/react": "catalog:",
+        "sample-package": "workspace:^"
+    }
+}

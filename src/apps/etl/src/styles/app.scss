@@ -1,0 +1,275 @@
+.sidebar {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    transition: width 300ms ease-out 0s;
+}
+
+.right-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: white;
+}
+
+.zoom-controls {
+    position: absolute;
+    z-index: 1000;
+    bottom: 2rem;
+    right: 1rem;
+}
+
+.ol-control.ol-zoom {
+    left: unset;
+    right: 0.5em;
+}
+
+.basemap-switch {
+    width: 15rem !important;
+    top: 2rem !important;
+    right: 1rem !important;
+}
+
+.basemap-switcher {
+    width: 100%;
+}
+
+.anchor-center-right {
+    position: absolute;
+    right: 1%;
+    bottom: 2%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    overflow: visible;
+}
+
+.anchor-center-right .anchor-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px;
+}
+
+.anchor-center-right .anchor-box button {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background-color: #86be5b;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+.anchor-center-right .anchor-box button:hover {
+    background-color: #86be5b;
+}
+
+.input-component {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+
+    &.email {
+        flex: 1;
+    }
+
+    &.phone {
+        flex: 1.5;
+    }
+
+    .label-area {
+        margin-inline: 0.5rem;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 400;
+
+            &.not-required::after {
+                content: " (optional)";
+                font-weight: 300;
+                font-size: 0.8rem;
+                color: #666;
+            }
+        }
+
+        .subtext {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: -0.25rem;
+        }
+    }
+
+    &.checkbox {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        background-color: oklch(99% 0 0deg);
+        border: 1px solid #e0e0e0cc;
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+
+            .checkbox {
+                margin: 0;
+                margin-top: 3px;
+                width: 0.95rem;
+                height: 0.95rem;
+                accent-color: oklch(50.8% 0.118 165.612);
+                border-radius: 0.5rem;
+
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .input-wrapper {
+            width: auto;
+        }
+    }
+
+    .input-wrapper {
+        display: flex;
+        width: 100%;
+
+        &.error {
+            input {
+                border-color: #ff4d4f;
+            }
+        }
+
+        .symbol {
+            position: absolute;
+            right: 5px;
+            top: calc(50% + 2px);
+            transform: translateY(-50%);
+            color: #000000a1;
+            background-color: #0000001a;
+            border-radius: 0.3rem;
+            padding: 6px 9px;
+
+            width: 12px;
+            height: 12px;
+        }
+
+        .currency {
+            display: flex;
+            width: 100%;
+            text-align: right;
+            position: relative;
+        }
+
+        .date-input {
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+        }
+    }
+
+    textarea {
+        resize: none;
+        min-height: 80px;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        border: 1px solid #cccccc8c;
+        border-radius: 0.5rem;
+        margin-top: 0.25rem;
+        width: 100%;
+        position: relative;
+        display: flex;
+        background-color: oklch(99% 0 0deg);
+        transition: all 0.2s ease;
+        font-family: inherit;
+
+        &:hover {
+            border-color: #999;
+        }
+
+        &:focus {
+            outline: 1px solid #10b981;
+        }
+    }
+
+    input {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        border: 1px solid #cccccc8c;
+        border-radius: 0.5rem;
+        margin-top: 0.25rem;
+        width: 100%;
+        position: relative;
+        display: flex;
+        background-color: oklch(99% 0 0deg);
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: #999;
+        }
+
+        &.currency {
+            text-align: right;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        &:focus {
+            outline: 1px solid #10b981;
+        }
+
+        &:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+    }
+
+    .country-select {
+        flex: 0.5;
+    }
+
+    .phone-prefix-select {
+        flex: 0.5;
+    }
+
+    .error {
+        color: #ff4d4f;
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+    }
+}
+
+/* Add this to your global CSS file or component-specific CSS */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}

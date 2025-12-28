@@ -1,0 +1,191 @@
+@use "../styles/variables" as variables;
+
+.input-component {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+
+    &.email {
+        flex: 1;
+    }
+
+    &.phone {
+        flex: 1.5;
+    }
+
+    .label-area {
+        margin-inline: 0.5rem;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 400;
+
+            &.not-required::after {
+                content: " (optional)";
+                font-weight: 300;
+                font-size: 0.8rem;
+            }
+        }
+
+        .subtext {
+            font-size: 0.8rem;
+            margin-top: -0.25rem;
+        }
+    }
+
+    &.checkbox {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        border-radius: 0.5rem;
+        padding: 1rem;
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+
+            .checkbox {
+                margin: 0;
+                margin-top: 3px;
+                width: 0.95rem;
+                height: 0.95rem;
+                accent-color: variables.$accent-color;
+                border-radius: 0.5rem;
+
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .input-wrapper {
+            width: auto;
+        }
+    }
+
+    .input-wrapper {
+        display: flex;
+        width: 100%;
+
+        &.error {
+            input {
+                border-color: #ff4d4f;
+            }
+        }
+
+        .symbol {
+            position: absolute;
+            right: 5px;
+            top: calc(50% + 2px);
+            transform: translateY(-50%);
+            border-radius: 0.3rem;
+            padding: 6px 9px;
+
+            width: 12px;
+            height: 12px;
+        }
+
+        .currency {
+            display: flex;
+            width: 100%;
+            text-align: right;
+            position: relative;
+        }
+
+        .date-input {
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+        }
+    }
+
+    textarea {
+        resize: none;
+        min-height: 80px;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        margin-top: 0.25rem;
+        width: 100%;
+        position: relative;
+        display: flex;
+        transition: all 0.2s ease;
+        font-family: inherit;
+
+        &:focus {
+            outline: 1px solid #10b981;
+        }
+    }
+
+    input {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        margin-top: 0.25rem;
+        width: 100%;
+        position: relative;
+        display: flex;
+        transition: all 0.3s ease;
+
+        &.currency {
+            text-align: right;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        &:focus {
+            outline: 1px solid #10b981;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    .country-select {
+        flex: 0.5;
+    }
+
+    .phone-prefix-select {
+        flex: 0.5;
+    }
+
+    .error {
+        color: #ff4d4f;
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}

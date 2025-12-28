@@ -1,0 +1,64 @@
+stages:
+  - install
+  - build
+  - test
+  - dockerize
+
+install_dependencies:
+  stage: install
+  image: node:22-alpine
+  variables:
+    CI: "true"
+  script:
+    - echo "Installing dependencies..."
+    - corepack enable
+    - corepack prepare pnpm@latest --activate
+    - pnpm install --ignore-scripts --no-frozen-lockfile
+  artifacts:
+    paths:
+      - node_modules/
+
+build_app:
+  stage: build
+  image: node:22-alpine
+  script:
+    - echo "Building app..."
+    - corepack enable
+    - corepack prepare pnpm@latest --activate
+    - pnpm run build
+  artifacts:
+    paths:
+      - dist/www/
+  needs:
+    - install_dependencies
+
+test_app:
+  stage: test
+  image: node:22-alpine
+  script:
+    - echo "Running Vitest..."
+    - npx vitest run
+  needs:
+    - build_app
+    - install_dependencies
+
+docker_build_push:
+  stage: dockerize
+  image: node:22-alpine
+  services:
+     - docker:27-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - apk add --no-cache docker-cli
+    - echo "Logging in to GitLab Container Registry..."
+    - echo "glpat-Tz_3vpVZF0CUkBPLrpnRRG86MQp1OjkyCA.01.0y0r59ec0" | docker login -u "container" --password-stdin $CI_REGISTRY
+    - echo "Building Docker image..."
+    - docker build -t $CI_REGISTRY_IMAGE:${CI_COMMIT_SHORT_SHA} .
+    - echo "Pushing Docker image..."
+    - docker push $CI_REGISTRY_IMAGE:${CI_COMMIT_SHORT_SHA}
+
+  needs:
+    - test_app
+    - build_app

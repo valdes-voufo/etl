@@ -1,0 +1,31 @@
+{
+    "name": "etl",
+    "private": true,
+    "dependencies": {
+        "@chakra-ui/react": "catalog:",
+        "@emotion/react": "catalog:",
+        "@emotion/styled": "catalog:",
+        "@open-pioneer/base-theme": "catalog:",
+        "@open-pioneer/basemap-switcher": "catalog:",
+        "@open-pioneer/coordinate-viewer": "catalog:",
+        "@open-pioneer/geolocation": "catalog:",
+        "@open-pioneer/map": "catalog:",
+        "@open-pioneer/map-navigation": "catalog:",
+        "@open-pioneer/map-ui-components": "catalog:",
+        "@open-pioneer/measurement": "catalog:",
+        "@open-pioneer/notifier": "catalog:",
+        "@open-pioneer/overview-map": "catalog:",
+        "@open-pioneer/runtime": "catalog:",
+        "@open-pioneer/scale-bar": "catalog:",
+        "@open-pioneer/scale-viewer": "catalog:",
+        "next-themes": "^0.4.6",
+        "ol": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "react-icons": "catalog:",
+        "react-router-dom": "^7.9.4",
+        "react-use": "catalog:",
+        "reactflow": "^11.11.4",
+        "sample-package": "workspace:^"
+    }
+}
